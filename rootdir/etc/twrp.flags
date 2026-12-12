@@ -1,0 +1,54 @@
+# mount point       fstype  device                                       flags
+
+# Core Boot & AVB Partitions (Slotted)
+/boot               emmc    /dev/block/by-name/boot                      flags=backup=1;flashimg=1;slotselect
+/vendor_boot        emmc    /dev/block/by-name/vendor_boot               flags=backup=1;flashimg=1;slotselect
+/dtbo               emmc    /dev/block/by-name/dtbo                      flags=backup=1;flashimg=1;slotselect;display="DTBO";fsflags="rw,context=u:object_r:magisk_file:s0"
+/vbmeta             emmc    /dev/block/by-name/vbmeta                    flags=backup=1;flashimg=1;slotselect;display="VBMeta";fsflags="rw,context=u:object_r:magisk_file:s0"
+/vbmeta_system      emmc    /dev/block/by-name/vbmeta_system             flags=backup=1;flashimg=1;slotselect;display="VBMeta_System";fsflags="rw,context=u:object_r:magisk_file:s0"
+
+# MediaTek Bootloader & Firmware (Slotted)
+/lk                 emmc    /dev/block/by-name/lk                        flags=backup=1;flashimg=1;slotselect
+/logo               emmc    /dev/block/by-name/logo                      flags=backup=1;flashimg=1;slotselect
+/spmfw              emmc    /dev/block/by-name/spmfw                     flags=backup=1;slotselect
+/tee                emmc    /dev/block/by-name/tee                       flags=backup=1;slotselect
+/scp                emmc    /dev/block/by-name/scp                       flags=backup=1;slotselect
+/sspm               emmc    /dev/block/by-name/sspm                      flags=backup=1;slotselect
+/mcupm              emmc    /dev/block/by-name/mcupm                     flags=backup=1;slotselect
+/gz                 emmc    /dev/block/by-name/gz                        flags=backup=1;slotselect
+/dpm                emmc    /dev/block/by-name/dpm                       flags=backup=1;slotselect
+/gpueb              emmc    /dev/block/by-name/gpueb                     flags=backup=1;slotselect
+/tzapp              emmc    /dev/block/by-name/tzapp                     flags=backup=1;slotselect
+/vcp                emmc    /dev/block/by-name/vcp                       flags=backup=1;slotselect
+/connsys_bt         emmc    /dev/block/by-name/connsys_bt                flags=backup=1;slotselect
+/connsys_gnss       emmc    /dev/block/by-name/connsys_gnss              flags=backup=1;slotselect
+/connsys_wifi       emmc    /dev/block/by-name/connsys_wifi              flags=backup=1;slotselect
+
+# Modems and Baseband (Slotted)
+/md1img             emmc    /dev/block/by-name/md1img                    flags=backup=1;slotselect
+/pi_img             emmc    /dev/block/by-name/pi_img                    flags=backup=1;flashimg=1;slotselect
+
+# NVRAM, IMEI, & MAC Data (Grouped under NVRAM)
+/nvram              emmc    /dev/block/by-name/nvram                     flags=backup=1;flashimg=1
+/nvdata             ext4    /dev/block/by-name/nvdata                    flags=backup=1;subpartitionof=/nvram
+/nvcfg              ext4    /dev/block/by-name/nvcfg                     flags=backup=1;subpartitionof=/nvram
+/protect_f          ext4    /dev/block/by-name/protect1                  flags=backup=1;subpartitionof=/nvram
+/protect_s          ext4    /dev/block/by-name/protect2                  flags=backup=1;subpartitionof=/nvram
+
+# Persist
+/persist            ext4    /dev/block/by-name/persist                   flags=backup=1
+
+# Other Misc Partitions (Not slotted)
+/proinfo            emmc    /dev/block/by-name/proinfo                   flags=backup=1
+/seccfg             emmc    /dev/block/by-name/seccfg                    flags=backup=1
+/misc               emmc    /dev/block/by-name/misc                      flags=backup=1
+/para               emmc    /dev/block/by-name/para                      flags=backup=1
+/expdb              emmc    /dev/block/by-name/expdb                     flags=backup=1
+/otp                emmc    /dev/block/by-name/otp                       flags=backup=1
+/boot_para          emmc    /dev/block/by-name/boot_para                 flags=backup=1;flashimg=1
+/persistent         emmc    /dev/block/by-name/frp                       flags=backup=1
+/cid                emmc    /dev/block/by-name/cid                       flags=backup=1
+
+# External Storage (MicroSD and USB-OTG)
+/external_sd        auto    /dev/block/mmcblk0p1  /dev/block/mmcblk0     flags=display="MicroSD Card";storage;wipeingui;removable
+/usb_otg            auto    /dev/block/sdd1       /dev/block/sdd         flags=display="USB-OTG";storage;wipeingui;removable
