@@ -1,6 +1,8 @@
 # Device Tree for Motorola moto g power 5G (2024)
 
-TWRP Device Tree for the Motorola moto g power 5G 2024 (cancunn, XT2415V)
+[➤] HUGE Thanks to "pur03" for originally making and sharing this with me. This is just me modifying it to work better for my phone but he did all the work really!
+
+TWRP Device Tree for the Motorola moto g power 5G 2024 (cancunn, XT2415-1)
 
 ## Status
 
@@ -14,8 +16,8 @@ TWRP Device Tree for the Motorola moto g power 5G 2024 (cancunn, XT2415V)
 | Backup / Restore | Working |
 | Battery percentage | Working |
 | CPU temperature | Working |
-| MTP | Not implemented |
-| Data decryption | Not implemented |
+| MTP | Working? |
+| Data decryption | Working? |
 
 ## Building
 
